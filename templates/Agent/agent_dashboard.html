@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .card-counter {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin: 5px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .card-counter:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .card-counter i {
+            font-size: 3em;
+            opacity: 0.2;
+        }
+
+        .count-numbers {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .count-name {
+            font-size: 1em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #dc3545;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+        }
+
+        .logout-btn i {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">Agent Dashboard</a>
+
+        <div class="navbar-collapse justify-content-end d-flex">
+            <ul class="navbar-nav">
+
+
+                <li class="nav-item">
+                    <form method="POST" action="{% url 'logout' %}" onsubmit="return confirmLogout();" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container mt-4">
+
+    <!-- Summary Cards -->
+    <div class="row text-center">
+        <div class="col-md-4">
+            <div class="card-counter border-start border-primary border-5">
+                <i class="fas fa-tasks text-primary"></i>
+                <div class="count-numbers">{{ assigned_count }}</div>
+                <div class="count-name">Assigned Tickets</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-counter border-start border-success border-5">
+                <i class="fas fa-check-circle text-success"></i>
+                <div class="count-numbers">{{ closed_today_count }}</div>
+                <div class="count-name">Closed Today</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-counter border-start border-danger border-5">
+                <i class="fas fa-envelope-open-text text-danger"></i>
+                <div class="count-numbers">{{ unanswered_count }}</div>
+                <div class="count-name">Unanswered Tickets</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="my-4 text-end">
+        <a href="{% url 'ticket_create' %}" class="btn btn-success me-2">
+            <i class="fas fa-plus"></i> New Ticket
+        </a>
+        <a href="{% url 'ticket-list' %}" class="btn btn-secondary">
+            <i class="fas fa-list"></i> All Tickets
+        </a>
+    </div>
+
+    <!-- Tickets Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4 class="card-title mb-3">Your Assigned Tickets</h4>
+
+            <div class="table-wrap">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Last Update</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr>
+                            <td>{{ ticket.id }}</td>
+                            <td>{{ ticket.title }}</td>
+                            <td>{{ ticket.created_by.username }}</td>
+                            <td>
+                                {% if ticket.status == "Open" %}
+                                    <span class="badge bg-primary">Open</span>
+                                {% elif ticket.status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-success">Closed</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ ticket.messages.last.created_at }}</td>
+                            <td>
+                                <a href="{% url 'ticket_detail' ticket.id %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">No tickets assigned to you.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function confirmLogout() {
+    return confirm("Are you sure you want to logout?");
+}
+</script>
+
+</body>
+</html>

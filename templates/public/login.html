@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial,sans-serif;
+            background-color: #f7f7f7;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #333;
+        }
+
+
+        form {
+
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1)
+
+        }
+
+        form p {
+
+            margin-bottom: 15px;
+        }
+
+        input[type="text"], input[type="email"] ,textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+
+        } 
+
+        input[type="submit"] hover{
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h2>Sign in</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Save">
+    </form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+</head>

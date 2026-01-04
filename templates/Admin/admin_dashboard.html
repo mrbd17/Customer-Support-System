@@ -1,0 +1,122 @@
+<!-- admin_dashboard.html -->
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+<body>
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <h2>Admin</h2>
+            <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+            <ul>
+                <li><span class="icon">🏠</span> Dashboard</li>
+                <li><span class="icon">👥</span> Users</li>
+                <li><span class="icon">🎫</span> Tickets</li>
+                <li><span class="icon">📊</span> Reports</li>
+                <li><span class="icon">⚙️</span> Settings</li>
+                <li><form method="post" action="{% url 'logout' %}" onsubmit="return ConfirmLogout()">
+                    {% csrf_token %}
+                    <input type="submit" style= "background: red"; value="Logout">
+
+                </form></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <input type="text" placeholder="Search tickets or users...">
+                <div class="topbar-right">
+                    <div class="notifications">🔔</div>
+                    <div class="profile">Admin ▼</div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-cards">
+                <div class="card">Total Users<br>{{ total_users }}</div>
+                <div class="card">Open Tickets<br>{{ open_tickets }}</div>
+                <div class="card">Pending Tickets<br>{{ pending_tickets }}</div>
+                <div class="card">Closed Tickets<br>{{ closed_tickets }}</div>
+            </div>
+
+            <!-- Ticket Assignment Table -->
+            <div class="content-section">
+                <h2>Ticket Assignment</h2>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>User</th>
+                            <th>Status</th>
+                            <th>Assigned</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in recent_tickets %}
+                        <tr>
+                            <td>{{ ticket.title }}</td>
+                            <td>{{ ticket.created_by.username }}</td>
+                            <td>{{ ticket.status }}</td>
+                            <td>
+                                {% if ticket.assigned_to %}
+                                    {{ ticket.assigned_to.username }}
+                                {% else %}
+                                    Not Assigned
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="POST" action="{% url 'assign_ticket' ticket.id %}">
+                                    {% csrf_token %}
+                                    <select name="agent">
+                                        {% for agent in agents %}
+                                            <option value="{{ agent.id }}" {% if ticket.assigned_to and ticket.assigned_to.id == agent.id %}selected{% endif %}>
+                                                {{ agent.username }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit">Assign</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="charts">
+                    <div class="chart">Tickets Overview Chart</div>
+                    <div class="chart">User Growth Chart</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="{% url 'ticket_create' %}"><button>Add Ticket</button></a>
+                <button>Add User</button>
+                <button>Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("collapsed");
+        }
+
+        function ConfirmLogout() {
+            return confirm("Are you sure you want to logout?")
+
+        }
+    </script>
+</body>
+</html>

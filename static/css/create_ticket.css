@@ -1,0 +1,81 @@
+ /* ===== Container العام ===== */
+.container {
+    width: 450px;
+    margin: 50px auto; /* تمركز في منتصف الصفحة */
+    background-color: #f8f9fa; /* لون خلفية هادئ */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* ===== عنوان الفورم ===== */
+.ticket-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #343a40;
+}
+
+/* ===== مجموعة الإدخال ===== */
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== تسميات الحقول ===== */
+.input-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #495057;
+}
+
+/* ===== الحقول نفسها ===== */
+.input-group input,
+.input-group select,
+.input-group textarea {
+    padding: 14px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 16px;   /* الخط أكبر */
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: "Segoe UI", Tahoma, sans-serif; /* خط ناعم */
+    line-height: 1.6;  /* المسافة بين السطور */
+    background-color: #ffffff;
+}
+
+/* تغيير الحد عند التركيز على الحقل */
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* ===== زر الإرسال ===== */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* ===== Textarea ليكون كبير ===== */
+textarea {
+    min-height: 160px;
+    resize: vertical;
+    font-size: 16px;
+    line-height:1.7;
+}
